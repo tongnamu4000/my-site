@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head>
+<head>  
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>★ 눈 오는 날 ★</title>
+<title>★ 눈이 옵니다옵니다★</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&display=swap" rel="stylesheet">
@@ -185,42 +185,6 @@
     .marquee div, .hero h1 span, .penguin, .sticker { animation: none; }
     .part { transition: none; }
   }
-
-  /* 키치 2단계 */
-  body { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M3 3l26 10-11 4-5 11z' fill='%23fff15c' stroke='%232a1145' stroke-width='3'/%3E%3C/svg%3E") 3 3, auto; }
-  .marquee { font-size: 1.4rem; }
-  .tape { position: relative; z-index: 2; background: var(--lemon); color: var(--ink); border-block: 4px solid var(--ink); transform: rotate(-2deg) scale(1.05); }
-  .tape.back { background: var(--mint); transform: rotate(1.5deg) scale(1.05); }
-  .tape.back div { animation-direction: reverse; }
-  .hero { background: radial-gradient(var(--white) 7px, transparent 8px) 0 0 / 48px 48px, linear-gradient(transparent, transparent); isolation: isolate; }
-  .hero::before {
-    content: ""; position: absolute; left: 50%; top: 45%; width: 240vmax; height: 240vmax; z-index: -1;
-    background: repeating-conic-gradient(#ff9fd0 0 10deg, #9fe3ff 0 20deg, #fff3a0 0 30deg, #b9ffe6 0 40deg);
-    translate: -50% -50%; animation: spin 40s linear infinite;
-  }
-  .hero h1 { -webkit-text-stroke-width: 14px; filter: drop-shadow(0 0 0 #fff) drop-shadow(5px 0 #fff) drop-shadow(-5px 0 #fff) drop-shadow(0 5px #fff) drop-shadow(0 -5px #fff) drop-shadow(8px 10px #2a1145); }
-  .hero h1 span { animation: hop 1s ease-in-out infinite, rainbow 4s linear infinite; }
-  .bubble { font-size: 1.6rem; background: var(--lemon); rotate: 3deg; }
-  .penguin { width: min(280px, 70%); }
-  .sticker { width: 140px; height: 140px; font-size: 1.6rem; }
-  .s3 { left: 9%; top: 40px; background: var(--pink); color: #fff; width: 110px; height: 110px; }
-  .s4 { right: 8%; top: 60px; background: #c9a0ff; animation-direction: reverse; }
-  .deco { position: absolute; font-size: 4rem; animation: wiggle 1.2s ease-in-out infinite; }
-  .window { border-width: 6px; box-shadow: 8px 8px 0 var(--pink), 16px 16px 0 var(--ink); }
-  .window:nth-of-type(odd) { rotate: -1deg; }
-  .window:nth-of-type(even) { rotate: 1deg; }
-  .window h2 { background: linear-gradient(90deg, #ff4fa3, #b56bff, #3b5bff, #ff4fa3) 0 0 / 300% 100%; animation: flow 5s linear infinite; text-shadow: 3px 3px 0 var(--ink); }
-  .card { position: relative; }
-  .card::after { content: "HOT!"; position: absolute; top: -16px; right: -12px; padding: 2px 12px; background: var(--pink); color: #fff; border: 3px solid var(--ink); border-radius: 999px; rotate: 14deg; animation: pulse 1.2s ease-in-out infinite; }
-  .card i { font-size: 4.6rem; animation: wiggle 1.4s ease-in-out infinite; }
-  #party { display: block; margin: 64px auto 0; font-size: 1.8rem; background: var(--pink); color: #fff; text-shadow: 2px 2px 0 var(--ink); animation: pulse 1.2s ease-in-out infinite; }
-  @keyframes rainbow { to { filter: hue-rotate(360deg); } }
-  @keyframes flow { to { background-position: 300% 0; } }
-  @keyframes pulse { 50% { scale: 1.12; } }
-  @media (max-width: 640px) { .deco { display: none; } }
-  @media (prefers-reduced-motion: reduce) {
-    .hero::before, .hero h1 span, .window h2, .card::after, .card i, .deco, #party { animation: none; }
-  }
 </style>
 </head>
 <body>
@@ -248,22 +212,11 @@
     <g fill="#2a1145"><circle cx="78" cy="100" r="9"/><circle cx="122" cy="100" r="9"/></g>
     <g fill="#fff"><circle cx="81" cy="97" r="3"/><circle cx="125" cy="97" r="3"/></g>
     <g fill="#ff9ac8"><ellipse cx="60" cy="116" rx="11" ry="7"/><ellipse cx="140" cy="116" rx="11" ry="7"/></g>
-    <g fill="#ff4fa3" stroke="#2a1145" stroke-width="5" stroke-linejoin="round">
-      <path d="M76 86 l8 10 13 1 -9 10 3 14 -15 -7 -15 7 3 -14 -9 -10 13 -1Z M124 86 l8 10 13 1 -9 10 3 14 -15 -7 -15 7 3 -14 -9 -10 13 -1Z"/>
-      <path d="M90 101 H110" fill="none"/>
-    </g>
     <path d="M86 112 H114 L100 128Z" fill="#fff15c" stroke="#2a1145" stroke-width="5" stroke-linejoin="round"/>
   </svg>
-  <div class="sticker s3" aria-hidden="true">NEW!</div>
-  <div class="sticker s4" aria-hidden="true">왕<br>귀여움</div>
-  <span class="deco" style="left:20%;bottom:40px" aria-hidden="true">⛄</span>
-  <span class="deco" style="right:21%;bottom:60px" aria-hidden="true">🎀</span>
   <div class="sticker s1" aria-hidden="true">첫눈<br>♥</div>
   <div class="sticker s2" aria-hidden="true">완전<br>신남</div>
 </header>
-
-<div class="marquee tape" aria-hidden="true"><div><span>♥ 눈이 펑펑 ☃ 심장이 콩콩 ★ 완전 럭키비키 ♥</span><span>♥ 눈이 펑펑 ☃ 심장이 콩콩 ★ 완전 럭키비키 ♥</span><span>♥ 눈이 펑펑 ☃ 심장이 콩콩 ★ 완전 럭키비키 ♥</span></div></div>
-<div class="marquee tape back" aria-hidden="true"><div><span>★ SNOW DAY ♥ SO CUTE ✿ LET IT SNOW ★</span><span>★ SNOW DAY ♥ SO CUTE ✿ LET IT SNOW ★</span><span>★ SNOW DAY ♥ SO CUTE ✿ LET IT SNOW ★</span></div></div>
 
 <main>
   <section class="window">
@@ -309,13 +262,12 @@
       <button type="button" id="build">데굴데굴 ▶</button>
     </div>
   </section>
-  <button type="button" id="party">★ 눈 폭탄 터뜨리기 ★</button>
 </main>
 
 <footer>♥ 감기 조심! 또 놀러 와 ♥</footer>
 
 <label class="control">눈 펑펑
-  <input type="range" id="amount" min="0" max="250" value="110">
+  <input type="range" id="amount" min="0" max="250" value="70">
 </label>
 
 <script>
@@ -397,12 +349,6 @@
   addEventListener('resize', resize);
   amount.addEventListener('input', setAmount);
   addEventListener('pointermove', e => { if (Math.random() < .3) burst(e.clientX, e.clientY, 1, 2); });
-  addEventListener('pointerdown', e => burst(e.clientX, e.clientY, 18, 10));
-  document.getElementById('party').addEventListener('click', () => {
-    for (let i = 0; i < 8; i++) burst(Math.random() * w, Math.random() * h, 25, 12);
-    amount.value = amount.max;
-    setAmount();
-  });
   resize();
   setAmount();
   if (!still) (function loop() { draw(true); requestAnimationFrame(loop); })();
