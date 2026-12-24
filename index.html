@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>★ 눈 오는 날 ★</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #ff4fa3;
+    --baby: #ffd1e8;
+    --mint: #7ff5d2;
+    --lemon: #fff15c;
+    --blue: #3b5bff;
+    --sky: #9fe3ff;
+    --ink: #2a1145;
+    --white: #fff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: conic-gradient(var(--baby) 25%, #fff 0 50%, var(--baby) 0 75%, #fff 0) 0 0 / 56px 56px;
+    color: var(--ink);
+    font-family: "Jua", "Malgun Gothic", sans-serif;
+    line-height: 1.7;
+    word-break: keep-all;
+    overflow-x: hidden;
+  }
+  h1, h2 { font-family: "Black Han Sans", "Jua", sans-serif; font-weight: 400; line-height: 1.15; }
+  #sky { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+
+  .marquee {
+    overflow: hidden;
+    white-space: nowrap;
+    background: var(--ink);
+    color: var(--lemon);
+    padding: 8px 0;
+    font-size: 1.1rem;
+  }
+  .marquee div { display: inline-block; animation: slide 18s linear infinite; }
+  .marquee span { padding-right: 32px; }
+
+  .hero {
+    position: relative;
+    text-align: center;
+    padding: 72px 20px 0;
+    background:
+      radial-gradient(var(--white) 6px, transparent 7px) 0 0 / 48px 48px,
+      var(--sky);
+    border-bottom: 6px solid var(--ink);
+    overflow: hidden;
+  }
+  .hero h1 {
+    font-size: clamp(3.6rem, 14vw, 9rem);
+    color: var(--pink);
+    -webkit-text-stroke: 10px var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 8px 8px 0 var(--lemon);
+    transform: rotate(-3deg);
+  }
+  .hero h1 span { display: inline-block; animation: hop 1s ease-in-out infinite; }
+  .hero h1 span:nth-child(2) { animation-delay: .15s; color: var(--lemon); text-shadow: 8px 8px 0 var(--pink); }
+  .hero h1 span:nth-child(3) { animation-delay: .3s; color: var(--mint); }
+
+  .bubble {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 8px 24px;
+    background: var(--white);
+    border: 4px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: 5px 5px 0 var(--ink);
+    font-size: 1.2rem;
+  }
+  .penguin { display: block; margin: 24px auto -8px; width: min(230px, 60%); animation: wiggle 1.4s ease-in-out infinite; transform-origin: 50% 100%; }
+
+  .sticker {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 112px;
+    height: 112px;
+    background: var(--lemon);
+    clip-path: polygon(50% 0,61% 17%,79% 9%,80% 29%,100% 33%,87% 50%,100% 67%,80% 71%,79% 91%,61% 83%,50% 100%,39% 83%,21% 91%,20% 71%,0 67%,13% 50%,0 33%,20% 29%,21% 9%,39% 17%);
+    font-family: "Black Han Sans", sans-serif;
+    font-size: 1.3rem;
+    line-height: 1.2;
+    animation: spin 9s linear infinite;
+  }
+  .s1 { left: 5%; bottom: 60px; }
+  .s2 { right: 5%; bottom: 130px; background: var(--mint); animation-direction: reverse; }
+
+  main { max-width: 940px; margin: 0 auto; padding: 24px 20px 0; }
+
+  .window {
+    margin-top: 56px;
+    background: var(--white);
+    border: 4px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: 10px 10px 0 var(--ink);
+    overflow: hidden;
+  }
+  .window h2 {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 18px;
+    background: var(--pink);
+    color: var(--white);
+    border-bottom: 4px solid var(--ink);
+    font-size: clamp(1.3rem, 4vw, 1.9rem);
+  }
+  .window h2::after { content: "— □ ✕"; font-family: sans-serif; font-size: 1rem; align-self: center; white-space: nowrap; }
+  .body { padding: 24px; }
+
+  .moments { list-style: none; display: grid; gap: 16px; }
+  .moments li { padding: 14px 18px; border: 3px dashed var(--ink); border-radius: 14px; background: var(--mint); }
+  .moments li:nth-child(2) { background: var(--lemon); }
+  .moments li:nth-child(3) { background: var(--baby); }
+  .moments b { display: block; font-size: 1.3rem; color: var(--blue); }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 24px; }
+  .card {
+    text-align: center;
+    padding: 20px;
+    border: 4px solid var(--ink);
+    border-radius: 20px;
+    background: var(--sky);
+    transform: rotate(-3deg);
+    transition: transform .2s;
+  }
+  .card:nth-child(2) { background: var(--lemon); transform: rotate(2deg); }
+  .card:nth-child(3) { background: var(--mint); transform: rotate(-1deg); }
+  .card:hover { transform: rotate(0) scale(1.06); }
+  .card i { display: block; font-style: normal; font-size: 3.6rem; }
+  .card h3 { font-weight: 400; font-size: 1.4rem; color: var(--pink); -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; }
+
+  .snowman { text-align: center; background: repeating-linear-gradient(45deg, var(--blue) 0 24px, #5874ff 24px 48px); }
+  .snowman svg { width: min(260px, 100%); height: auto; }
+  .part { opacity: 0; transform: translateY(-60px); transition: opacity .3s, transform .5s cubic-bezier(.3, 2, .5, 1); }
+  .part.on { opacity: 1; transform: none; }
+  #status { display: table; margin: 8px auto 16px; padding: 4px 18px; background: var(--white); border: 3px solid var(--ink); border-radius: 999px; }
+  button {
+    font: inherit;
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 10px 32px;
+    background: var(--lemon);
+    color: var(--ink);
+    border: 4px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: 0 6px 0 var(--ink);
+  }
+  button:active { transform: translateY(6px); box-shadow: none; }
+  button:focus-visible, input:focus-visible { outline: 4px solid var(--pink); outline-offset: 4px; }
+
+  footer { text-align: center; padding: 64px 20px 120px; font-size: 1.3rem; }
+
+  .control {
+    position: fixed;
+    right: 14px;
+    bottom: 14px;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    background: var(--mint);
+    border: 4px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .control input { width: 110px; accent-color: var(--pink); }
+
+  @keyframes slide { to { transform: translateX(-50%); } }
+  @keyframes hop { 50% { transform: translateY(-14px); } }
+  @keyframes wiggle { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 640px) { .sticker { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .marquee div, .hero h1 span, .penguin, .sticker { animation: none; }
+    .part { transition: none; }
+  }
+
+  /* 키치 2단계 */
+  body { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M3 3l26 10-11 4-5 11z' fill='%23fff15c' stroke='%232a1145' stroke-width='3'/%3E%3C/svg%3E") 3 3, auto; }
+  .marquee { font-size: 1.4rem; }
+  .tape { position: relative; z-index: 2; background: var(--lemon); color: var(--ink); border-block: 4px solid var(--ink); transform: rotate(-2deg) scale(1.05); }
+  .tape.back { background: var(--mint); transform: rotate(1.5deg) scale(1.05); }
+  .tape.back div { animation-direction: reverse; }
+  .hero { background: radial-gradient(var(--white) 7px, transparent 8px) 0 0 / 48px 48px, linear-gradient(transparent, transparent); isolation: isolate; }
+  .hero::before {
+    content: ""; position: absolute; left: 50%; top: 45%; width: 240vmax; height: 240vmax; z-index: -1;
+    background: repeating-conic-gradient(#ff9fd0 0 10deg, #9fe3ff 0 20deg, #fff3a0 0 30deg, #b9ffe6 0 40deg);
+    translate: -50% -50%; animation: spin 40s linear infinite;
+  }
+  .hero h1 { -webkit-text-stroke-width: 14px; filter: drop-shadow(0 0 0 #fff) drop-shadow(5px 0 #fff) drop-shadow(-5px 0 #fff) drop-shadow(0 5px #fff) drop-shadow(0 -5px #fff) drop-shadow(8px 10px #2a1145); }
+  .hero h1 span { animation: hop 1s ease-in-out infinite, rainbow 4s linear infinite; }
+  .bubble { font-size: 1.6rem; background: var(--lemon); rotate: 3deg; }
+  .penguin { width: min(280px, 70%); }
+  .sticker { width: 140px; height: 140px; font-size: 1.6rem; }
+  .s3 { left: 9%; top: 40px; background: var(--pink); color: #fff; width: 110px; height: 110px; }
+  .s4 { right: 8%; top: 60px; background: #c9a0ff; animation-direction: reverse; }
+  .deco { position: absolute; font-size: 4rem; animation: wiggle 1.2s ease-in-out infinite; }
+  .window { border-width: 6px; box-shadow: 8px 8px 0 var(--pink), 16px 16px 0 var(--ink); }
+  .window:nth-of-type(odd) { rotate: -1deg; }
+  .window:nth-of-type(even) { rotate: 1deg; }
+  .window h2 { background: linear-gradient(90deg, #ff4fa3, #b56bff, #3b5bff, #ff4fa3) 0 0 / 300% 100%; animation: flow 5s linear infinite; text-shadow: 3px 3px 0 var(--ink); }
+  .card { position: relative; }
+  .card::after { content: "HOT!"; position: absolute; top: -16px; right: -12px; padding: 2px 12px; background: var(--pink); color: #fff; border: 3px solid var(--ink); border-radius: 999px; rotate: 14deg; animation: pulse 1.2s ease-in-out infinite; }
+  .card i { font-size: 4.6rem; animation: wiggle 1.4s ease-in-out infinite; }
+  #party { display: block; margin: 64px auto 0; font-size: 1.8rem; background: var(--pink); color: #fff; text-shadow: 2px 2px 0 var(--ink); animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes rainbow { to { filter: hue-rotate(360deg); } }
+  @keyframes flow { to { background-position: 300% 0; } }
+  @keyframes pulse { 50% { scale: 1.12; } }
+  @media (max-width: 640px) { .deco { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero::before, .hero h1 span, .window h2, .card::after, .card i, .deco, #party { animation: none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<div class="marquee" aria-hidden="true">
+  <div>
+    <span>★ 첫눈 대박 ♥ 오늘은 눈 오는 날 ☃ 코코아 무한 리필 ✿ 장갑 필수 ★</span><span>★ 첫눈 대박 ♥ 오늘은 눈 오는 날 ☃ 코코아 무한 리필 ✿ 장갑 필수 ★</span>
+  </div>
+</div>
+
+<header class="hero">
+  <h1><span>눈</span> <span>오는</span> <span>날</span></h1>
+  <p class="bubble">꺄아! 눈이다 눈!! ♥</p>
+  <svg class="penguin" viewBox="0 0 200 210" role="img" aria-label="털모자를 쓴 펭귄">
+    <g stroke="#2a1145" stroke-width="6" stroke-linejoin="round">
+      <ellipse cx="72" cy="196" rx="24" ry="10" fill="#fff15c"/><ellipse cx="128" cy="196" rx="24" ry="10" fill="#fff15c"/>
+      <path d="M40 120 Q8 150 20 165 Q40 160 52 140Z M160 120 Q192 90 186 76 Q166 84 150 108Z" fill="#3b5bff"/>
+      <path d="M100 40 C45 40 36 100 40 140 C44 210 156 210 160 140 C164 100 155 40 100 40Z" fill="#3b5bff"/>
+      <ellipse cx="100" cy="142" rx="42" ry="48" fill="#fff"/>
+      <path d="M54 62 Q100 -10 146 62Z" fill="#ff4fa3"/>
+      <rect x="50" y="56" width="100" height="18" rx="9" fill="#7ff5d2"/>
+      <circle cx="100" cy="20" r="15" fill="#fff"/>
+    </g>
+    <g fill="#2a1145"><circle cx="78" cy="100" r="9"/><circle cx="122" cy="100" r="9"/></g>
+    <g fill="#fff"><circle cx="81" cy="97" r="3"/><circle cx="125" cy="97" r="3"/></g>
+    <g fill="#ff9ac8"><ellipse cx="60" cy="116" rx="11" ry="7"/><ellipse cx="140" cy="116" rx="11" ry="7"/></g>
+    <g fill="#ff4fa3" stroke="#2a1145" stroke-width="5" stroke-linejoin="round">
+      <path d="M76 86 l8 10 13 1 -9 10 3 14 -15 -7 -15 7 3 -14 -9 -10 13 -1Z M124 86 l8 10 13 1 -9 10 3 14 -15 -7 -15 7 3 -14 -9 -10 13 -1Z"/>
+      <path d="M90 101 H110" fill="none"/>
+    </g>
+    <path d="M86 112 H114 L100 128Z" fill="#fff15c" stroke="#2a1145" stroke-width="5" stroke-linejoin="round"/>
+  </svg>
+  <div class="sticker s3" aria-hidden="true">NEW!</div>
+  <div class="sticker s4" aria-hidden="true">왕<br>귀여움</div>
+  <span class="deco" style="left:20%;bottom:40px" aria-hidden="true">⛄</span>
+  <span class="deco" style="right:21%;bottom:60px" aria-hidden="true">🎀</span>
+  <div class="sticker s1" aria-hidden="true">첫눈<br>♥</div>
+  <div class="sticker s2" aria-hidden="true">완전<br>신남</div>
+</header>
+
+<div class="marquee tape" aria-hidden="true"><div><span>♥ 눈이 펑펑 ☃ 심장이 콩콩 ★ 완전 럭키비키 ♥</span><span>♥ 눈이 펑펑 ☃ 심장이 콩콩 ★ 완전 럭키비키 ♥</span><span>♥ 눈이 펑펑 ☃ 심장이 콩콩 ★ 완전 럭키비키 ♥</span></div></div>
+<div class="marquee tape back" aria-hidden="true"><div><span>★ SNOW DAY ♥ SO CUTE ✿ LET IT SNOW ★</span><span>★ SNOW DAY ♥ SO CUTE ✿ LET IT SNOW ★</span><span>★ SNOW DAY ♥ SO CUTE ✿ LET IT SNOW ★</span></div></div>
+
+<main>
+  <section class="window">
+    <h2>♥ 눈 오는 날의 하루</h2>
+    <ul class="body moments">
+      <li><b>☀ 아침</b>커튼 촤악! 온 동네가 생크림 케이크가 됐어요. 첫 발자국은 내 거!</li>
+      <li><b>⛄ 한낮</b>눈싸움 한판 승부! 장갑이 흠뻑 젖어도 절대 안 들어가요.</li>
+      <li><b>☾ 저녁</b>창문마다 노란 불 반짝. 볼은 빨갛고 마음은 말랑말랑.</li>
+    </ul>
+  </section>
+
+  <section class="window">
+    <h2>★ 겨울 필수템</h2>
+    <div class="body cards">
+      <div class="card"><i>☕</i><h3>코코아</h3><p>마시멜로 산더미로 올리기</p></div>
+      <div class="card"><i>🍠</i><h3>군고구마</h3><p>호호 불며 반으로 쩍</p></div>
+      <div class="card"><i>🧤</i><h3>벙어리장갑</h3><p>알록달록할수록 최고</p></div>
+    </div>
+  </section>
+
+  <section class="window">
+    <h2>⛄ 눈사람 뽑기</h2>
+    <div class="body snowman">
+      <svg viewBox="0 0 260 300" role="img" aria-label="눈사람">
+        <ellipse cx="130" cy="280" rx="120" ry="14" fill="#fff"/>
+        <g stroke="#2a1145" stroke-width="5">
+          <circle class="part" cx="130" cy="220" r="62" fill="#fff"/>
+          <circle class="part" cx="130" cy="128" r="44" fill="#fff"/>
+        </g>
+        <g class="part">
+          <circle cx="115" cy="118" r="7" fill="#2a1145"/><circle cx="145" cy="118" r="7" fill="#2a1145"/>
+          <circle cx="100" cy="134" r="8" fill="#ff9ac8"/><circle cx="160" cy="134" r="8" fill="#ff9ac8"/>
+          <path d="M130 128 l34 8 l-34 6Z" fill="#ff8a1f"/>
+          <path d="M112 147 q18 14 36 0" fill="none" stroke="#2a1145" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <path class="part" d="M76 200 L28 160 M42 172 L24 180 M184 200 L232 160 M218 172 L236 180" stroke="#2a1145" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <g class="part" stroke="#2a1145" stroke-width="5" stroke-linejoin="round">
+          <path d="M92 158 q38 20 76 0 v18 q-38 20 -76 0Z" fill="#ff4fa3"/><path d="M150 180 l18 40 l-20 6 l-12 -42Z" fill="#ff4fa3"/>
+          <path d="M96 92 q34 -70 68 0Z" fill="#7ff5d2"/><circle cx="130" cy="54" r="12" fill="#fff15c"/>
+        </g>
+      </svg>
+      <p id="status" aria-live="polite">눈덩이 굴릴 사람~?</p>
+      <button type="button" id="build">데굴데굴 ▶</button>
+    </div>
+  </section>
+  <button type="button" id="party">★ 눈 폭탄 터뜨리기 ★</button>
+</main>
+
+<footer>♥ 감기 조심! 또 놀러 와 ♥</footer>
+
+<label class="control">눈 펑펑
+  <input type="range" id="amount" min="0" max="250" value="110">
+</label>
+
+<script>
+  const canvas = document.getElementById('sky');
+  const ctx = canvas.getContext('2d');
+  const amount = document.getElementById('amount');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const shapes = ['❄', '❄', '❅', '♥', '★'];
+  const colors = ['#3b5bff', '#46c4ff', '#ff4fa3', '#b56bff'];
+  const pick = list => list[Math.floor(Math.random() * list.length)];
+  let w, h, flakes = [], sparks = [];
+
+  function makeFlake(y) {
+    return {
+      x: Math.random() * w, y: y ?? Math.random() * h,
+      size: Math.random() * 14 + 10, shape: pick(shapes), color: pick(colors),
+      phase: Math.random() * 6.28
+    };
+  }
+
+  function stamp(f) {
+    ctx.font = `${f.size}px sans-serif`;
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#fff';
+    ctx.strokeText(f.shape, f.x, f.y);
+    ctx.fillStyle = f.color;
+    ctx.fillText(f.shape, f.x, f.y);
+  }
+
+  function draw(move) {
+    ctx.clearRect(0, 0, w, h);
+    for (const f of flakes) {
+      if (move) {
+        f.phase += 0.02;
+        f.y += f.size * 0.05;
+        f.x += Math.sin(f.phase) * 0.8;
+        if (f.y > h + 20) Object.assign(f, makeFlake(-20));
+      }
+      stamp(f);
+    }
+    sparks = sparks.filter(s => s.life > 0);
+    for (const s of sparks) {
+      ctx.globalAlpha = s.life / 30;
+      s.x += s.vx;
+      s.y += s.vy;
+      s.life--;
+      stamp(s);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function burst(x, y, count, speed) {
+    if (still) return;
+    for (let i = 0; i < count; i++) {
+      sparks.push({
+        x, y, life: 30, size: Math.random() * 10 + 10, shape: pick(['★', '♥', '✦']), color: pick(colors),
+        vx: (Math.random() - .5) * speed, vy: (Math.random() - .5) * speed
+      });
+    }
+  }
+
+  function setAmount() {
+    const n = Number(amount.value);
+    while (flakes.length < n) flakes.push(makeFlake());
+    flakes.length = n;
+    if (still) draw(false);
+  }
+
+  function resize() {
+    const scale = devicePixelRatio || 1;
+    w = innerWidth;
+    h = innerHeight;
+    canvas.width = w * scale;
+    canvas.height = h * scale;
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    if (still) draw(false);
+  }
+
+  addEventListener('resize', resize);
+  amount.addEventListener('input', setAmount);
+  addEventListener('pointermove', e => { if (Math.random() < .3) burst(e.clientX, e.clientY, 1, 2); });
+  addEventListener('pointerdown', e => burst(e.clientX, e.clientY, 18, 10));
+  document.getElementById('party').addEventListener('click', () => {
+    for (let i = 0; i < 8; i++) burst(Math.random() * w, Math.random() * h, 25, 12);
+    amount.value = amount.max;
+    setAmount();
+  });
+  resize();
+  setAmount();
+  if (!still) (function loop() { draw(true); requestAnimationFrame(loop); })();
+
+  const parts = document.querySelectorAll('.part');
+  const button = document.getElementById('build');
+  const status = document.getElementById('status');
+  const steps = ['통통한 몸통 등장!', '머리 쿵!', '얼굴 완전 귀염!', '만세~ 팔 생김!', '눈사람 탄생!! 대박 ♥'];
+  let step = 0;
+
+  button.addEventListener('click', () => {
+    if (step === parts.length) {
+      step = 0;
+      parts.forEach(p => p.classList.remove('on'));
+      status.textContent = '눈덩이 굴릴 사람~?';
+      button.textContent = '데굴데굴 ▶';
+      return;
+    }
+    parts[step].classList.add('on');
+    status.textContent = steps[step];
+    step++;
+    const box = button.getBoundingClientRect();
+    burst(box.x + box.width / 2, box.y, step === parts.length ? 60 : 12, 9);
+    button.textContent = step === parts.length ? '한 번 더 ↺' : '또 굴려 ▶';
+  });
+</script>
+</body>
+</html>
